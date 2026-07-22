@@ -1,0 +1,27 @@
+name: CI Demo
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show event
+        run: echo "Event: ${{ github.event_name }}"
+
+      - name: Show branch
+        run: echo "Branch: ${{ github.ref_name }}"
+
+      - name: List files
+        run: ls -la
